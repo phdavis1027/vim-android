@@ -61,6 +61,9 @@ function! s:generateClasspathFile() abort
     call insert(l:contents, l:row, -1)
   endif
 
+  call insert(l:contents, s:newClassEntry('con', 'org.eclipse.jdt.launching.JRE_CONTAINER'), -1)
+  call insert(l:contents, s:newClassEntry('output', 'build/intermediates/javac'), -1)
+
   call writefile(l:contents, l:path)
 endfunction
 
